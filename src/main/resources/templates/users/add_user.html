@@ -1,73 +1,49 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
     <title>Add User</title>
-    <style>
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-        }
-        input[type="text"], input[type="email"] {
-            width: 25%;
-            padding: 8px;
-            box-sizing: border-box;
-        }
-        button {
-            padding: 10px 15px;
-        }
-        .logout-button {
-            margin-top: 10px;
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-<h1>Add User</h1>
-
-<form th:action="@{/create}" method="post">
-    <div class="form-group">
-        <label for="name">Name:</label>
-        <input type="text" id="name" th:name="name" required/>
-    </div>
-
-    <div class="form-group">
-        <label for="lastName">Last Name:</label>
-        <input type="text" id="lastName" th:name="lastName" required/>
-    </div>
-
-    <div class="form-group">
-        <label for="email">Email:</label>
-        <input type="email" id="email" th:name="email" required/>
-    </div>
-
-    <div class="form-group">
-        <label for="password">Password:</label>
-        <input type="password" id="password" th:name="password" required/>
-    </div>
-
-    <div class="form-group">
-        <label>Roles:</label>
-        <div class="roles-container">
-            <div th:each="role : ${allRoles}" class="role-option">
-                <input type="checkbox"
-                       th:id="${'role_' + role.id}"
-                       th:value="${role.id}"
-                       name="roleIds">
-                <label th:for="${'role_' + role.id}" th:text="${role.authority}"></label>
-            </div>
+<body class="bg-light">
+<div class="container py-4">
+    <div class="card shadow">
+        <div class="card-header">
+            <h4 class="mb-0">Add new user</h4>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/create}" method="post">
+                <div class="mb-3">
+                    <label class="form-label">First name</label>
+                    <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Last name</label>
+                    <input type="text" class="form-control" name="lastName" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Roles</label>
+                    <div class="form-check">
+                        <div th:each="role : ${allRoles}" class="form-check">
+                            <input class="form-check-input" type="checkbox" th:value="${role.id}" name="roleIds" th:id="${'role_' + role.id}">
+                            <label class="form-check-label" th:for="${'role_' + role.id}" th:text="${role.authority}"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a href="/admin" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Add User</button>
+                </div>
+            </form>
         </div>
     </div>
-
-    <button type="submit">Add User</button>
-    <a href="/admin" style="margin-left: 10px;">Cancel</a>
-</form>
-<div class="logout-button">
-    <form th:action="@{/logout}" method="post">
-        <button type="submit">Logout</button>
-    </form>
 </div>
 </body>
 </html>

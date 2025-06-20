@@ -1,6 +1,7 @@
 package ru.kata.spring.boot_security.demo.controller;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import ru.kata.spring.boot_security.demo.model.Role;
 import ru.kata.spring.boot_security.demo.model.User;
 import ru.kata.spring.boot_security.demo.security.UserDetailsImpl;
 import ru.kata.spring.boot_security.demo.service.RoleService;
@@ -10,7 +11,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping
@@ -39,7 +43,16 @@ public class UserController {
 
     @GetMapping("/admin")
     public String allUsers(Model model) {
-        model.addAttribute("users", userService.getAllUsers());
+        List<User> users = userService.getAllUsers();
+        model.addAttribute("users", users);
+        model.addAttribute("allRoles", roleService.getAllRoles());
+        model.addAttribute("userRoleIds", users.stream()
+                .collect(Collectors.toMap(
+                        User::getId,
+                        user -> user.getRoles().stream()
+                                .map(role -> String.valueOf(role.getId()))
+                                .collect(Collectors.joining(","))
+                )));
         return "users/users";
     }
 
@@ -58,12 +71,7 @@ public class UserController {
         return "redirect:/admin";
     }
 
-    @GetMapping("/edit")
-    public String editUser(@RequestParam int id, Model model) {
-        model.addAttribute("user", userService.getUserById(id));
-        model.addAttribute("allRoles", roleService.getAllRoles());
-        return "users/edit";
-    }
+
 
     @PostMapping("/update")
     public String updateUser(
