@@ -81,6 +81,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
         userFromDB.setName(updatedUser.getName());
         userFromDB.setLastName(updatedUser.getLastName());
+        userFromDB.setAge(updatedUser.getAge());
         userFromDB.setEmail(updatedUser.getEmail());
         if (!Objects.equals(userFromDB.getPassword(), updatedUser.getPassword())
                 && !updatedUser.getPassword().isBlank()

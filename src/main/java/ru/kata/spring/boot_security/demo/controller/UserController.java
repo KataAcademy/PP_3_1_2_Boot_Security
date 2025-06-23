@@ -26,16 +26,10 @@ public class UserController {
         this.roleService = roleService;
     }
 
-    @GetMapping("/welcome")
-    public String welcome(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
-        model.addAttribute("username", user.getUsername());
-        return "welcome";
-    }
-
     @GetMapping("/user")
     public String userInfo(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
         model.addAttribute("user", userService.getUserByName(user.getUsername()));
-        return "user";
+        return "users/user";
     }
 
     @GetMapping("/admin")

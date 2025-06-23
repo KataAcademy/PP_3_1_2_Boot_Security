@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Info</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</head>
+<body>
+<div class="container-fluid">
+    <nav class="navbar navbar-dark bg-dark">
+        <span class="navbar-text text-white ms-3">
+            <span th:text="${#authentication.name}"></span>
+            with roles:
+            <span th:each="role : ${#authentication.authorities}"
+                  th:text="${role.authority.replace('ROLE_', '')}"
+                  class="me-1"></span>
+        </span>
+        <a class="btn btn-outline-light me-3" href="/logout">Logout</a>
+    </nav>
+
+    <div class="row">
+        <div class="col-2 bg-light p-3">
+            <ul class="nav flex-column nav-pills">
+                <li class="nav-item" th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+                    <a class="nav-link" href="/admin">Admin</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">User</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-10 p-3">
+            <h2>User information-page</h2>
+
+            <div class="card mt-3">
+                <div class="card-header">About user</div>
+                <div class="card-body p-0">
+                    <table class="table table-striped m-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Age</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:object="${user}">
+                            <td th:text="*{id}">1</td>
+                            <td th:text="*{name}">Name</td>
+                            <td th:text="*{lastName}">Last</td>
+                            <td th:text="*{age}">30</td>
+                            <td th:text="*{email}">email</td>
+                            <td>
+                                <span th:each="role : *{roles}"
+                                      th:text="${role.authority.replace('ROLE_', '')}"
+                                      class="me-1"></span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

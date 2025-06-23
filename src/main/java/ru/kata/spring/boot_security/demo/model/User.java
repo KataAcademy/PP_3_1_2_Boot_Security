@@ -23,6 +23,8 @@ public class User{
     private String name;
     @Column(name = "last_name")
     private String lastName;
+    @Column(name = "age")
+    private Integer age;
     @Column(name = "email")
     private String email;
     @Column(name = "password")
