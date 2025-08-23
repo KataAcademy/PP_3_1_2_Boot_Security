@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add User</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</head>
+<body>
+<div class="container-fluid">
+    <nav class="navbar navbar-dark bg-dark">
+        <span class="navbar-text text-white ms-3">
+    <span th:text="${#authentication.name}"></span>
+    with roles:
+    <span th:each="role : ${#authentication.authorities}"
+          th:text="${role.authority.replace('ROLE_', '')}"
+          class="me-1"></span>
+</span>
+        <a class="btn btn-outline-light me-3" href="/logout">Logout</a>
+    </nav>
+
+    <div class="row">
+        <div class="col-2 bg-light p-3">
+            <ul class="nav flex-column nav-pills">
+                <li class="nav-item"><a class="nav-link" href="/admin">Admin</a></li>
+                <li class="nav-item"><a class="nav-link" href="/user">User</a></li>
+            </ul>
+        </div>
+
+        <div class="col-10 p-3">
+            <h2>Add New User</h2>
+
+            <ul class="nav nav-tabs">
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin">Users table</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">New User</a>
+                </li>
+            </ul>
+
+            <div class="card mt-3">
+                <div class="card-header">New User Form</div>
+                <div class="card-body">
+                    <form th:action="@{/create}" th:object="${user}" method="post" class="mx-auto" style="max-width: 500px;">
+                        <div class="mb-3 text-center">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" th:field="*{name}" required>
+                        </div>
+                        <div class="mb-3 text-center">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" th:field="*{lastName}" required>
+                        </div>
+                        <div class="mb-3 text-center">
+                            <label class="form-label">Age</label>
+                            <input type="number" class="form-control" th:field="*{age}" required>
+                        </div>
+                        <div class="mb-3 text-center">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" th:field="*{email}" required>
+                        </div>
+                        <div class="mb-3 text-center">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" th:field="*{password}" required>
+                        </div>
+                        <div class="mb-3 text-center">
+                            <label class="form-label">Roles</label>
+                            <select class="form-control" name="roleIds" multiple required>
+                                <option th:each="role : ${allRoles}" th:value="${role.id}" th:text="${role.authority}"></option>
+                            </select>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-success">Add new user</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>
